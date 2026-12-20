@@ -97,7 +97,7 @@ public class Models {
     @Column(name = "setting_key", unique = true, nullable = false, length = 100)
     public String key;
 
-    @Column(length = 2000)
+    @Column(name = "setting_value", length = 2000)
     public String value;
 
     public Instant updatedAt = Instant.now();
