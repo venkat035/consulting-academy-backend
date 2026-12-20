@@ -94,7 +94,7 @@ public class Models {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
 
-    @Column(unique = true, nullable = false, length = 100)
+    @Column(name = "setting_key", unique = true, nullable = false, length = 100)
     public String key;
 
     @Column(length = 2000)
