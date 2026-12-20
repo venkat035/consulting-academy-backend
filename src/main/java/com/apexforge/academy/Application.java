@@ -18,7 +18,7 @@ public class Application {
   @Bean
   AdminBootstrap adminBootstrap(UserRepository users, PasswordEncoder enc,
                                 @Value("${app.admin.user:admin}") String adminUser,
-                                @Value("${app.admin.password:Nihira@2026}") String adminPassword) {
+                                @Value("${app.admin.password:}") String adminPassword) {
     return new AdminBootstrap(users, enc, adminUser, adminPassword);
   }
 
