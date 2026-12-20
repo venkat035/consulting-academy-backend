@@ -2,6 +2,7 @@ package com.apexforge.academy;
 
 import java.io.IOException;
 import java.util.Collections;
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,6 +22,11 @@ public class JwtFilter extends OncePerRequestFilter {
 
   public JwtFilter(JwtService jwt, UserRepository users) {
     this.jwt = jwt; this.users = users;
+  }
+
+  @Override
+  protected boolean shouldNotFilter(HttpServletRequest request) {
+    return request.getDispatcherType() == DispatcherType.ERROR;
   }
 
   @Override
